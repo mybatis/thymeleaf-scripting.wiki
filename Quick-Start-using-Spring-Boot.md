@@ -1,8 +1,8 @@
 Let's try mybatis-thymeleaf quickly using the Spring Boot! Basically, Please see the mybatis-spring-boot-starter's [Quick-Start](https://github.com/mybatis/spring-boot-starter/wiki/Quick-Start) on GitHub wiki page. In this page, we introduce usage in three JVM based language.
 
-* Java
-* Kotlin
-* Groovy
+* [Java](#java)
+* [Kotlin](#kotlin)
+* [Groovy](#groovy)
 
 # Common
 
