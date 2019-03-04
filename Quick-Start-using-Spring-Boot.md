@@ -19,6 +19,7 @@ Add mybatis-thymeleaf into dependency and sonatype-oss-snapshots repository on `
   </dependency>
 </dependencies>
 
+<!-- If use a SNAPSHOT version -->
 <repositories>
   <repository>
     <id>sonatype-oss-snapshots</id>
