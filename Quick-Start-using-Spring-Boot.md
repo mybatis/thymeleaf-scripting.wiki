@@ -60,9 +60,9 @@ public interface CityMapper {
 
   @Insert({
     "INSERT INTO city (name, state, country) VALUES(",
-      "/*[# mybatis:p='name']*/ 'Name' /*[/]*/,",
-      "/*[# mybatis:p='state']*/ 'State' /*[/]*/,",
-      "/*[# mybatis:p='country']*/ 'country' /*[/]*/,",
+      "/*[# mb:p='name']*/ 'Name' /*[/]*/,",
+      "/*[# mb:p='state']*/ 'State' /*[/]*/,",
+      "/*[# mb:p='country']*/ 'country' /*[/]*/,",
     ")"
   })
   @Options(useGeneratedKeys = true, keyProperty = "id")
@@ -70,7 +70,7 @@ public interface CityMapper {
 
   @Select({
     "SELECT id, name, state, country FROM city",
-    "WHERE id = /*[# mybatis:p='id']*/ 1 /*[/]*/"
+    "WHERE id = /*[# mb:p='id']*/ 1 /*[/]*/"
   })
   City findById(long id);
 
@@ -125,9 +125,9 @@ interface CityMapper {
 
   @Insert("""
     INSERT INTO city (name, state, country) VALUES(
-      /*[# mybatis:p="name"]*/ 'Name' /*[/]*/,
-      /*[# mybatis:p="state"]*/ 'State' /*[/]*/,
-      /*[# mybatis:p="country"]*/ 'Country' /*[/]*/
+      /*[# mb:p="name"]*/ 'Name' /*[/]*/,
+      /*[# mb:p="state"]*/ 'State' /*[/]*/,
+      /*[# mb:p="country"]*/ 'Country' /*[/]*/
     )
   """)
   @Options(useGeneratedKeys = true, keyProperty = "id")
@@ -135,7 +135,7 @@ interface CityMapper {
 
   @Select("""
     SELECT id, name, state, country FROM city
-    WHERE id = /*[# mybatis:p="country"]*/ 1 /*[/]*/
+    WHERE id = /*[# mb:p="country"]*/ 1 /*[/]*/
   """)
   fun findById(id: Long): City
 
@@ -263,9 +263,9 @@ interface CityMapper {
 
   @Insert('''
     INSERT INTO city (name, state, country) VALUES(
-      /*[# mybatis:p="name"]*/ 'Name' /*[/]*/,
-      /*[# mybatis:p="state"]*/ 'State' /*[/]*/,
-      /*[# mybatis:p="country"]*/ 'Country' /*[/]*/
+      /*[# mb:p="name"]*/ 'Name' /*[/]*/,
+      /*[# mb:p="state"]*/ 'State' /*[/]*/,
+      /*[# mb:p="country"]*/ 'Country' /*[/]*/
     )
   ''')
   @Options(useGeneratedKeys = true, keyProperty = "id")
@@ -273,7 +273,7 @@ interface CityMapper {
   
   @Select('''
     SELECT id, name, state, country FROM city
-    WHERE id = /*[# mybatis:p="country"]*/ 1 /*[/]*/
+    WHERE id = /*[# mb:p="country"]*/ 1 /*[/]*/
   ''')
   City findById(long id)
   
