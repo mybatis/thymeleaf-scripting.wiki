@@ -125,11 +125,9 @@ a|Render '#likes.escapeWildcard()' for mybatis-thymeleaf 2-way SQL
 |===
 
 
-
-
 == IntelliJ IDEA
 
-You can use "Live template" feature.
+You can use the "Live template" feature.
 
 * https://www.jetbrains.com/help/idea/using-live-templates.html
 
@@ -246,7 +244,7 @@ https://www.eclipse.org/pdt/help/html/templates.htm
 
 == Visual Studio Code
 
-You can use "User defined snippets" feature.
+You can use the "User defined snippets" feature.
 
 * https://code.visualstudio.com/docs/editor/userdefinedsnippets
 
