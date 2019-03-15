@@ -6,7 +6,7 @@ We introduce settings example for following three IDEs.
 * <<Eclipse>>
 * <<Visual Studio Code>>
 
-And, we introduce following nine templates.
+And, we introduce following 10 templates.
 
 [cols="2,8",options="header"]
 .template example list
@@ -14,7 +14,7 @@ And, we introduce following nine templates.
 ^|Template name
 ^|Description
 
-2+|*Thymeleaf attribute tag*
+2+|*Thymeleaf standard dialect*
 
 |th_if
 a|Render 'th:if' attribute tag for mybatis-thymeleaf 2-way SQL
@@ -66,6 +66,15 @@ a|Render 'th:each' attribute tag for mybatis-thymeleaf 2-way SQL
 /*[/]*/
 ----
 
+|th_each_comma_if_not_last
+a|Render ',(comma)' when iteration object is not last element for mybatis-thymeleaf 2-way SQL
+
+[source,sql]
+.Example result
+----
+/*[(${Stat.last} ? '' : ',')]*/
+----
+
 |th_insert
 a|Render 'th:insert' attribute tag for mybatis-thymeleaf 2-way SQL
 
@@ -75,7 +84,7 @@ a|Render 'th:insert' attribute tag for mybatis-thymeleaf 2-way SQL
 /*[# th:insert="~{}" /]*/
 ----
 
-2+|*MyBatis  attribute tag/Utility expression*
+2+|*MyBatis custom dialect*
 
 |mb_p
 a|Render 'mb:p' attribute tag for mybatis-thymeleaf 2-way SQL
@@ -141,6 +150,15 @@ You can use "Live template" feature.
       <option name="SQL" value="true" />
     </context>
   </template>
+  <template name="th_switch" value="/*[# th:switch=&quot;$target$&quot;]*/&#10;  /*[# th:case=&quot;$expectedValue$&quot;]*/&#10;    $conditionalStatement1$&#10;  /*[/]*/&#10;  /*[# th:case=&quot;*&quot;]*/&#10;    $conditionalStatement2$&#10;  /*[/]*/&#10;/*[/]*/" description="Render 'th:switch'/'th:case' attribute tag for mybatis-thymeleaf 2-way SQL" toReformat="false" toShortenFQNames="true">
+    <variable name="target" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="expectedValue" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="conditionalStatement1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="conditionalStatement2" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="SQL" value="true" />
+    </context>
+  </template>
   <template name="th_each" value="/*[# th:each=&quot;$varName$ : ${$collection$}&quot;]*/&#10;  $repeatableStatement$&#10;/*[/]*/" description="Render 'th:each' attribute tag for mybatis-thymeleaf 2-way SQL" toReformat="false" toShortenFQNames="true">
     <variable name="varName" expression="" defaultValue="" alwaysStopAt="true" />
     <variable name="collection" expression="" defaultValue="" alwaysStopAt="true" />
@@ -149,11 +167,8 @@ You can use "Live template" feature.
       <option name="SQL" value="true" />
     </context>
   </template>
-  <template name="th_switch" value="/*[# th:switch=&quot;$target$&quot;]*/&#10;  /*[# th:case=&quot;$expectedValue$&quot;]*/&#10;    $conditionalStatement1$&#10;  /*[/]*/&#10;  /*[# th:case=&quot;*&quot;]*/&#10;    $conditionalStatement2$&#10;  /*[/]*/&#10;/*[/]*/" description="Render 'th:switch'/'th:case' attribute tag for mybatis-thymeleaf 2-way SQL" toReformat="false" toShortenFQNames="true">
-    <variable name="target" expression="" defaultValue="" alwaysStopAt="true" />
-    <variable name="expectedValue" expression="" defaultValue="" alwaysStopAt="true" />
-    <variable name="conditionalStatement1" expression="" defaultValue="" alwaysStopAt="true" />
-    <variable name="conditionalStatement2" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="th_each_comma_if_not_last" value="/*[(${$varName$Stat.last} ? '' : ',')]*/" description="Render ',(comma)' when iteration object is not last element for mybatis-thymeleaf 2-way SQL" toReformat="true" toShortenFQNames="true">
+    <variable name="varName" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
       <option name="SQL" value="true" />
     </context>
@@ -220,6 +235,7 @@ https://www.eclipse.org/pdt/help/html/templates.htm
   <template autoinsert="true" context="org.eclipse.datatools.sqltools.editor.template.sql.generic" deleted="false" description="Render 'th:each' attribute tag for mybatis-thymeleaf 2-way SQL" enabled="true" name="th_each">/*[# th:each="${varName} : $${${collection}}"]*/
   ${repeatableStatement}
 /*[/]*/</template>
+  <template autoinsert="true" context="org.eclipse.datatools.sqltools.editor.template.sql.generic" deleted="false" description="Render ',(comma)' when iteration object is not last element for mybatis-thymeleaf 2-way SQL" enabled="true" name="th_each_comma_if_not_last">/*[($${${varName}Stat.last} ? '' : ',')]*/</template>
   <template autoinsert="true" context="org.eclipse.datatools.sqltools.editor.template.sql.generic" deleted="false" description="Render 'th:insert' attribute tag for mybatis-thymeleaf 2-way SQL" enabled="true" name="th_insert">/*[# th:insert="~{${resourcePath}}" /]*/</template>
   <template autoinsert="true" context="org.eclipse.datatools.sqltools.editor.template.sql.generic" deleted="false" description="Render 'mb:p' attribute tag for mybatis-thymeleaf 2-way SQL" enabled="true" name="mb_p">/*[# mb:p="${name}"]*/ ${mockValue} /*[/]*/</template>
   <template autoinsert="true" context="org.eclipse.datatools.sqltools.editor.template.sql.generic" deleted="false" description="Render 'mb:bind' attribute tag for mybatis-thymeleaf 2-way SQL" enabled="false" name="mb_bind">/*[# mb:bind="${name}=${value}" /]*/</template>
@@ -277,6 +293,13 @@ You can use "User defined snippets" feature.
 			"/*[/]*/"
 		],
 		"description": "Render 'th:each' attribute tag for mybatis-thymeleaf 2-way SQL"
+	},
+	"th_each_comma_if_not_last": {
+		"prefix": "th_each_comma_if_not_last",
+		"body": [
+			"/*[(${${1:varName}Stat.last} ? '' : ',')]*/"
+		],
+		"description": "Render ',(comma)' when iteration object is not last element for mybatis-thymeleaf 2-way SQL"
 	},
 	"th_insert": {
 		"prefix": "th_insert",
