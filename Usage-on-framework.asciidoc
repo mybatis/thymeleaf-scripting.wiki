@@ -17,6 +17,7 @@ you can configure using configuration properties(properties or yaml file) as fol
 mybatis.configuration.default-scripting-language=org.mybatis.scripting.thymeleaf.ThymeleafLanguageDriver
 
 # Workaround for https://github.com/spring-projects/spring-boot/issues/16079
+# Adding if need
 spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.thymeleaf.ThymeleafAutoConfiguration
 ----
 
@@ -28,6 +29,7 @@ mybatis:
     default-scripting-language: org.mybatis.scripting.thymeleaf.ThymeleafLanguageDriver
 
 # Workaround for https://github.com/spring-projects/spring-boot/issues/16079
+# Adding if need
 spring:
   autoconfigure:
     exclude: org.springframework.boot.autoconfigure.thymeleaf.ThymeleafAutoConfiguration
@@ -41,7 +43,7 @@ Furthermore, you can customize using the Spring Boot configuration properties in
 [source%nowrap,properties]
 .src/main/resources/application.properties
 ----
-mybatis.configuration-properties.use-2way=true # <1>
+mybatis.configuration-properties.use-2way=false # <1>
 mybatis.configuration-properties.template-file.cache-ttl=3600000
 ----
 
@@ -50,7 +52,7 @@ mybatis.configuration-properties.template-file.cache-ttl=3600000
 ----
 mybatis:
   configuration-properties:
-    use-2way: true # <1>
+    use-2way: false # <1>
     template-file.cache-ttl: 3600000
 ----
 
@@ -74,7 +76,7 @@ ConfigurationCustomizer mybatisConfigurationCustomizer(MyBatisProperties propert
     register a `ThymeleafLanguageDriver` correspond with it.
 
 <3> Set the `ThymeleafLanguageDriver` class as default scripting language driver
-    at after registering a `ThymeleafLanguageDriver` instance instead of Spring Boot configuration properties
+    at after registering a `ThymeleafLanguageDriver` instance instead of Spring Boot configuration properties  (**Very Important!!**)
 
 === Full customizing a configuration
 
@@ -101,5 +103,5 @@ ConfigurationCustomizer mybatisConfigurationCustomizer() {
 
 <2> Register an instance of `ThymeleafLanguageDriver` that associate with user-defined template engine instance
 
-<3> Set the `ThymeleafLanguageDriver` class as default scripting language driver at after registering a `ThymeleafLanguageDriver` instance instead of Spring Boot configuration properties
+<3> Set the `ThymeleafLanguageDriver` class as default scripting language driver at after registering a `ThymeleafLanguageDriver` instance instead of Spring Boot configuration properties (**Very Important!!**)
 
