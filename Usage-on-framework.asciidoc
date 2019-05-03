@@ -17,7 +17,7 @@ you can configure using configuration properties(properties or yaml file) as fol
 mybatis.configuration.default-scripting-language=org.mybatis.scripting.thymeleaf.ThymeleafLanguageDriver
 
 # Workaround for https://github.com/spring-projects/spring-boot/issues/16079
-# Adding if need
+# Adding if need (If you use the Spring Boot 2.1.4+, this configuration not need)
 spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.thymeleaf.ThymeleafAutoConfiguration
 ----
 
@@ -29,7 +29,7 @@ mybatis:
     default-scripting-language: org.mybatis.scripting.thymeleaf.ThymeleafLanguageDriver
 
 # Workaround for https://github.com/spring-projects/spring-boot/issues/16079
-# Adding if need
+# Adding if need (If you use the Spring Boot 2.1.4+, this configuration not need)
 spring:
   autoconfigure:
     exclude: org.springframework.boot.autoconfigure.thymeleaf.ThymeleafAutoConfiguration
