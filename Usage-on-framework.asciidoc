@@ -1,10 +1,68 @@
 :mybatis-spring-boot-doc-url: http://www.mybatis.org/spring-boot-starter
 :source-highlighter: coderay
 :sectnums:
+:toc:
+:toclevels: 1
 
 In this page, we explain ways that integrate with an application framework.
 
-== Spring Boot
+== Spring Boot (with mybatis-spring-boot-starter 2.1)
+
+The mybatis-spring-boot-starter 2.1(**not release yet**) will supports spring-boot 2.1 and 2.2.
+
+=== Basic configuration
+
+Since the mybatis-spring-boot-starter 2.1, https://github.com/mybatis/spring-boot-starter/issues/300[it support the auto-configure for language driver^]. Therefore you can enable the this plugin on your application simply by adding this artifact under classpath. Furthermore if the `LanguageDriver` bean's count is one, the auto-configure set to default scripting language driver. 
+
+=== Customizing a configuration
+
+You can customize a configuration using `mybatis-thymeleaf.properties`. Furthermore since the mybatis-spring-boot-starter 2.1, https://github.com/mybatis/spring-boot-starter/issues/332[it support the configuration properties that prefixed `mybatis.scripting-language-driver.thymeleaf` for customizing this plugin feature] as follow:
+
+[source%nowrap,properties]
+.src/main/resources/application.properties
+----
+mybatis.scripting-language-driver.thymeleaf.use2way = false
+mybatis.scripting-language-driver.thymeleaf.template-file.cache-ttl = 3600000
+----
+
+[source,yml]
+.src/main/resources/application.yml
+----
+mybatis:
+  scripting-language-driver:
+    thymeleaf:
+      use2way: false
+      template-file:
+        cache-ttl: 3600000
+----
+
+For more information on configurable properties, please refer to http://www.mybatis.org/thymeleaf-scripting/user-guide.html#_configuration_properties[the reference documentation^].
+
+=== Full customizing a configuration
+
+Also, you can fully customize a template engine using the `ConfigurationCustomizer`.
+
+[source,java]
+.Configuration class
+----
+@Bean
+ThymeleafLanguageDriver thymeleafLanguageDriver() {
+  TemplateEngine templateEngine = new TemplateEngine(); // <1>
+  templateEngine.addDialect(new MyBatisDialect());
+  templateEngine.setEngineContextFactory(new MyBatisIntegratingEngineContextFactory(
+    templateEngine.getEngineContextFactory()));
+  // ...
+  return new ThymeleafLanguageDriver(templateEngine); // <2>
+}
+----
+
+<1> Create an instance of class that implements `org.thymeleaf.ITemplateEngine`
+
+<2> Create and return an instance of `ThymeleafLanguageDriver` that associate with user-defined template engine instance
+
+== Spring Boot (with mybatis-spring-boot-starter 2.0)
+
+The mybatis-spring-boot-starter 2.0 supports spring-boot 2.0 and 2.1.
 
 === Basic configuration
 
@@ -78,6 +136,8 @@ ConfigurationCustomizer mybatisConfigurationCustomizer(MyBatisProperties propert
 <3> Set the `ThymeleafLanguageDriver` class as default scripting language driver
     at after registering a `ThymeleafLanguageDriver` instance instead of Spring Boot configuration properties  (**Very Important!!**)
 
+For more information on configurable properties, please refer to http://www.mybatis.org/thymeleaf-scripting/user-guide.html#_configuration_properties[the reference documentation^].
+
 === Full customizing a configuration
 
 Also, you can fully customize a template engine using the `ConfigurationCustomizer`.
@@ -91,7 +151,7 @@ ConfigurationCustomizer mybatisConfigurationCustomizer() {
     TemplateEngine templateEngine = new TemplateEngine(); // <1>
     templateEngine.addDialect(new MyBatisDialect());
     templateEngine.setEngineContextFactory(new MyBatisIntegratingEngineContextFactory(
-      targetTemplateEngine.getEngineContextFactory()));
+      templateEngine.getEngineContextFactory()));
     // ...
     configuration.getLanguageRegistry().register(new ThymeleafLanguageDriver(templateEngine)); // <2>
     configuration.setDefaultScriptingLanguage(ThymeleafLanguageDriver.class); // <3>
