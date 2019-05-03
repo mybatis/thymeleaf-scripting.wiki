@@ -40,7 +40,7 @@ For more information on configurable properties, please refer to http://www.myba
 
 === Full customizing a configuration
 
-Also, you can fully customize a template engine using the `ConfigurationCustomizer`.
+Also, you can fully customize a template engine by adding the `ThymeleafLanguageDriver` instance to the DI container using `@Bean` method.
 
 [source,java]
 .Configuration class
