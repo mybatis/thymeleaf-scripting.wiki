@@ -313,9 +313,9 @@ class MybatisSampleApplication {
     
     @Override
     void run(String... args) {
-      City city = new City(name: "San Francisco", state: "CA", country: "US")
+      def city = new City(name: "San Francisco", state: "CA", country: "US")
       cityMapper.insert(city)
-      System.out.println(this.cityMapper.findById(city.getId()))
+      println this.cityMapper.findById(city.getId())
     }
 
   }
