@@ -8,25 +8,16 @@ Let's try mybatis-thymeleaf quickly using the Spring Boot! Basically, Please see
 
 ### Add dependency and repository on Maven project file
 
-Add mybatis-thymeleaf into dependency and sonatype-oss-snapshots repository on `pom.xml`.
+Add mybatis-thymeleaf into dependency on `pom.xml`.
 
 ```xml
 <dependencies>
   <dependency>
     <groupId>org.mybatis.scripting</groupId>
     <artifactId>mybatis-thymeleaf</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
   </dependency>
 </dependencies>
-
-<!-- If use a SNAPSHOT version -->
-<repositories>
-  <repository>
-    <id>sonatype-oss-snapshots</id>
-    <name>Sonatype OSS Snapshots Repository</name>
-    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-  </repository>
-</repositories>
 ```
 
 ### Configure Spring Boot configuration
