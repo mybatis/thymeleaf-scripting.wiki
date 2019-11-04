@@ -8,7 +8,7 @@ In this page, we explain ways that integrate with an application framework.
 
 == Spring Boot (with mybatis-spring-boot-starter 2.1)
 
-The mybatis-spring-boot-starter 2.1 will supports spring-boot 2.1 and 2.2(**not release yet**).
+The mybatis-spring-boot-starter 2.1 will supports spring-boot 2.1 and 2.2.
 
 === Basic configuration
 
