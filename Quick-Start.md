@@ -126,7 +126,7 @@ interface CityMapper {
 
   @Select("""
     SELECT id, name, state, country FROM city
-    WHERE id = /*[# mb:p="country"]*/ 1 /*[/]*/
+    WHERE id = /*[# mb:p="id"]*/ 1 /*[/]*/
   """)
   fun findById(id: Long): City
 
@@ -264,7 +264,7 @@ interface CityMapper {
   
   @Select('''
     SELECT id, name, state, country FROM city
-    WHERE id = /*[# mb:p="country"]*/ 1 /*[/]*/
+    WHERE id = /*[# mb:p="id"]*/ 1 /*[/]*/
   ''')
   City findById(long id)
   
