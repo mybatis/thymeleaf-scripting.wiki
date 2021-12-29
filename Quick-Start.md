@@ -15,7 +15,7 @@ Add mybatis-thymeleaf into dependency on `pom.xml`.
   <dependency>
     <groupId>org.mybatis.scripting</groupId>
     <artifactId>mybatis-thymeleaf</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
   </dependency>
 </dependencies>
 ```
